@@ -1,0 +1,23 @@
+{
+  "name": "myplanner-2027",
+  "version": "0.1.0",
+  "private": true,
+  "description": "2027 Personal Life Planner monorepo (Vue 3 + Cloudflare Workers + Hono + D1)",
+  "packageManager": "pnpm@10.30.1",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel -r --filter @myplanner/api --filter @myplanner/web dev",
+    "dev:api": "pnpm --filter @myplanner/api dev",
+    "dev:web": "pnpm --filter @myplanner/web dev",
+    "build": "pnpm --filter @myplanner/shared build && pnpm --filter @myplanner/web build && pnpm --filter @myplanner/api build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:generate": "pnpm --filter @myplanner/api db:generate",
+    "db:migrate:local": "pnpm --filter @myplanner/api db:migrate:local",
+    "db:migrate:remote": "pnpm --filter @myplanner/api db:migrate:remote",
+    "deploy": "pnpm build && pnpm --filter @myplanner/api deploy"
+  }
+}
