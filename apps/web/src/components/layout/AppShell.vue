@@ -110,7 +110,7 @@ onMounted(() => {
           class="flex items-center gap-2.5 min-w-0 group focus-visible:outline-none"
         >
           <span
-            class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground font-mono text-xs font-semibold tracking-tight shadow-xs"
+            class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground text-xs font-semibold tracking-tight tabular-nums shadow-xs"
           >
             27
           </span>
@@ -118,7 +118,7 @@ onMounted(() => {
             <p class="font-editorial text-lg font-medium tracking-tight text-foreground truncate">
               Life Planner
             </p>
-            <p class="text-[11px] font-mono text-muted-foreground tracking-wide">
+            <p class="text-[11px] text-muted-foreground tracking-wide tabular-nums">
               MYT · 2027
             </p>
           </div>
@@ -142,7 +142,7 @@ onMounted(() => {
         <div v-for="group in primaryGroups" :key="group.key" class="space-y-1">
           <p
             v-if="!appStore.sidebarCollapsed"
-            class="px-2.5 pb-1 text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground/80"
+            class="px-2.5 pb-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80"
           >
             {{ group.label }}
           </p>
@@ -248,7 +248,7 @@ onMounted(() => {
                 )
               "
             />
-            <span class="font-mono text-[11px] truncate">
+            <span class="text-[11px] truncate">
               {{
                 authStore.user?.displayName ||
                 (appStore.apiStatus === 'online'
@@ -287,7 +287,7 @@ onMounted(() => {
         <div class="flex items-center gap-3 min-w-0">
           <RouterLink
             to="/"
-            class="lg:hidden flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground font-mono text-xs font-semibold"
+            class="lg:hidden flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground text-xs font-semibold tabular-nums"
             aria-label="2027 Personal Life Planner Home"
           >
             27
@@ -296,7 +296,7 @@ onMounted(() => {
             <h1 class="text-sm sm:text-base font-semibold tracking-tight truncate">
               {{ currentNavItem?.label ?? '2027 Planner' }}
             </h1>
-            <p class="hidden sm:block text-xs text-muted-foreground font-mono">
+            <p class="hidden sm:block text-xs text-muted-foreground tabular-nums">
               {{ formattedShortDate }} · Asia/Kuala_Lumpur
             </p>
           </div>
@@ -390,7 +390,7 @@ onMounted(() => {
           <div class="flex items-center justify-between">
             <div>
               <p class="font-editorial text-lg font-medium">More Modules</p>
-              <p class="text-xs text-muted-foreground font-mono">{{ formattedShortDate }}</p>
+              <p class="text-xs text-muted-foreground tabular-nums">{{ formattedShortDate }}</p>
             </div>
             <Button
               variant="ghost"

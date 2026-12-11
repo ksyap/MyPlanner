@@ -246,10 +246,10 @@ async function confirmRestore() {
                 </p>
               </div>
             </div>
-            <Badge variant="warm" class="font-mono text-[10px]">Replaces Existing Data</Badge>
+            <Badge variant="warm" class="text-[10px]">Replaces Existing Data</Badge>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs tabular-nums">
             <div class="rounded-lg bg-card/90 border border-border/70 px-2.5 py-1.5">
               Tasks: <strong>{{ pendingPreview.counts.tasks }}</strong>
             </div>

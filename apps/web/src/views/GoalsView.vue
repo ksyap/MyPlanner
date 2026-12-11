@@ -118,13 +118,13 @@ onMounted(async () => {
       <Card>
         <CardContent class="p-4">
           <p class="text-xs text-muted-foreground">Total Goals</p>
-          <p class="font-mono text-2xl font-medium tabular-nums mt-0.5">{{ summaryStats.total }}</p>
+          <p class="text-2xl font-medium tabular-nums mt-0.5">{{ summaryStats.total }}</p>
         </CardContent>
       </Card>
       <Card>
         <CardContent class="p-4">
           <p class="text-xs text-muted-foreground">In Progress</p>
-          <p class="font-mono text-2xl font-medium tabular-nums mt-0.5 text-primary">
+          <p class="text-2xl font-medium tabular-nums mt-0.5 text-primary">
             {{ summaryStats.inProgress }}
           </p>
         </CardContent>
@@ -132,7 +132,7 @@ onMounted(async () => {
       <Card>
         <CardContent class="p-4">
           <p class="text-xs text-muted-foreground">Completed</p>
-          <p class="font-mono text-2xl font-medium tabular-nums mt-0.5">
+          <p class="text-2xl font-medium tabular-nums mt-0.5">
             {{ summaryStats.completed }}
           </p>
         </CardContent>
@@ -140,7 +140,7 @@ onMounted(async () => {
       <Card>
         <CardContent class="p-4">
           <p class="text-xs text-muted-foreground">Avg Progress</p>
-          <p class="font-mono text-2xl font-medium tabular-nums mt-0.5">{{ summaryStats.avg }}%</p>
+          <p class="text-2xl font-medium tabular-nums mt-0.5">{{ summaryStats.avg }}%</p>
         </CardContent>
       </Card>
     </div>

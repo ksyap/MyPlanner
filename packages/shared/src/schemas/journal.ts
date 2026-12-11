@@ -25,14 +25,14 @@ export const journalEntrySchema = z.object({
 });
 
 export const upsertJournalEntrySchema = z.object({
-  title: z.string().trim().max(180).optional().default(''),
-  contentMarkdown: z.string().max(25000).optional().default(''),
+  title: z.string().trim().max(180).optional(),
+  contentMarkdown: z.string().max(25000).optional(),
   mood: z.number().int().min(1).max(5).nullable().optional(),
-  gratitude: z.array(z.string().trim().min(1).max(240)).max(10).optional().default([]),
-  reflection: z.string().max(5000).optional().default(''),
-  memorableMoments: z.string().max(5000).optional().default(''),
-  lessonsLearned: z.string().max(5000).optional().default(''),
-  tags: z.array(z.string().trim().min(1).max(32)).max(15).optional().default([]),
+  gratitude: z.array(z.string().trim().min(1).max(240)).max(10).optional(),
+  reflection: z.string().max(5000).optional(),
+  memorableMoments: z.string().max(5000).optional(),
+  lessonsLearned: z.string().max(5000).optional(),
+  tags: z.array(z.string().trim().min(1).max(32)).max(15).optional(),
 });
 
 export const listJournalQuerySchema = z.object({

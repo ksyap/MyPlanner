@@ -159,7 +159,7 @@ onMounted(async () => {
       <Card>
         <CardContent class="p-4">
           <p class="text-xs text-muted-foreground">Today's Check-ins</p>
-          <p class="font-mono text-2xl font-medium tabular-nums mt-0.5 text-primary">
+          <p class="text-2xl font-medium tabular-nums mt-0.5 text-primary">
             {{ summary.doneToday }} / {{ summary.total }}
           </p>
         </CardContent>
@@ -167,19 +167,19 @@ onMounted(async () => {
       <Card>
         <CardContent class="p-4">
           <p class="text-xs text-muted-foreground">Today Rate</p>
-          <p class="font-mono text-2xl font-medium tabular-nums mt-0.5">{{ summary.todayRate }}%</p>
+          <p class="text-2xl font-medium tabular-nums mt-0.5">{{ summary.todayRate }}%</p>
         </CardContent>
       </Card>
       <Card>
         <CardContent class="p-4">
           <p class="text-xs text-muted-foreground">30-Day Consistency</p>
-          <p class="font-mono text-2xl font-medium tabular-nums mt-0.5">{{ summary.avg30 }}%</p>
+          <p class="text-2xl font-medium tabular-nums mt-0.5">{{ summary.avg30 }}%</p>
         </CardContent>
       </Card>
       <Card>
         <CardContent class="p-4">
           <p class="text-xs text-muted-foreground">Top Active Streak</p>
-          <p class="font-mono text-2xl font-medium tabular-nums mt-0.5 text-warm">
+          <p class="text-2xl font-medium tabular-nums mt-0.5 text-warm">
             {{ summary.topStreak }}
           </p>
         </CardContent>
@@ -218,7 +218,7 @@ onMounted(async () => {
         </Button>
       </div>
 
-      <span class="font-mono text-xs text-muted-foreground">
+      <span class="text-xs text-muted-foreground tabular-nums">
         Today (MYT): {{ store.referenceDate }}
       </span>
     </div>
@@ -296,7 +296,7 @@ onMounted(async () => {
           </p>
         </div>
 
-        <div class="hidden sm:flex items-center gap-4 shrink-0 text-xs font-mono">
+        <div class="hidden sm:flex items-center gap-4 shrink-0 text-xs tabular-nums">
           <div class="text-right">
             <p class="flex items-center justify-end gap-1 text-warm font-semibold">
               <Flame class="size-3.5" />
@@ -333,7 +333,7 @@ onMounted(async () => {
     <Card v-else-if="activeTab === 'weekly'">
       <CardContent class="p-4 sm:p-6 space-y-4">
         <div class="flex items-center justify-between gap-2">
-          <p class="font-mono text-xs text-muted-foreground">
+          <p class="text-xs text-muted-foreground tabular-nums">
             Week: {{ weekDates[0] }} → {{ weekDates[6] }}
           </p>
           <div class="inline-flex items-center rounded-lg border border-border p-0.5">
@@ -375,7 +375,7 @@ onMounted(async () => {
                 <th
                   v-for="(d, idx) in weekDates"
                   :key="d"
-                  class="text-center py-2 px-1 font-mono font-normal"
+                  class="text-center py-2 px-1 font-normal tabular-nums"
                   :class="{ 'text-primary font-semibold': d === store.referenceDate }"
                 >
                   <div>{{ WEEKDAY_SHORT[idx] }}</div>
@@ -411,7 +411,7 @@ onMounted(async () => {
                     <Check v-if="store.isCompleted(habit.id, d)" class="size-3.5" />
                   </button>
                 </td>
-                <td class="py-2 pl-3 text-right font-mono text-xs text-muted-foreground tabular-nums">
+                <td class="py-2 pl-3 text-right text-xs text-muted-foreground tabular-nums">
                   {{ weekDates.filter((d) => store.isCompleted(habit.id, d)).length }} /
                   {{ habit.targetPerWeek }}
                 </td>

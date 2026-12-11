@@ -150,7 +150,7 @@ async function handleCarryover() {
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
           <Label>Tomorrow's Priorities ({{ tomorrowDate }})</Label>
-          <span class="text-xs text-muted-foreground font-mono">
+          <span class="text-xs text-muted-foreground tabular-nums">
             {{ tomorrowItems.length }} queued
           </span>
         </div>

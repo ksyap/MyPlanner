@@ -93,7 +93,7 @@ async function removeMilestone(m: GoalMilestone) {
     <CardHeader class="pb-3 space-y-2.5">
       <div class="flex items-start justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5">
-          <Badge variant="default" class="text-[10px] font-mono">{{ horizonBadge }}</Badge>
+          <Badge variant="default" class="text-[10px]">{{ horizonBadge }}</Badge>
           <Badge variant="secondary" class="text-[10px] capitalize">{{ props.goal.category }}</Badge>
           <Badge
             :variant="props.goal.status === 'completed' ? 'default' : 'outline'"
@@ -132,7 +132,7 @@ async function removeMilestone(m: GoalMilestone) {
                 : 'Progress'
             }}
           </span>
-          <span class="font-mono font-medium tabular-nums">{{ props.goal.progress }}%</span>
+          <span class="font-medium tabular-nums">{{ props.goal.progress }}%</span>
         </div>
         <div class="h-2 rounded-full bg-secondary overflow-hidden">
           <div
@@ -145,7 +145,7 @@ async function removeMilestone(m: GoalMilestone) {
 
     <CardContent class="pt-0 space-y-3 flex-1 flex flex-col">
       <div class="flex items-center justify-between text-xs text-muted-foreground border-t border-border/60 pt-2.5">
-        <span v-if="props.goal.targetDate" class="font-mono text-[11px]">
+        <span v-if="props.goal.targetDate" class="text-[11px] tabular-nums">
           Target: {{ props.goal.targetDate }}
         </span>
         <span v-else class="text-[11px]">No target date</span>

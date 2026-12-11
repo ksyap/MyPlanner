@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue';
-import { Check, Clock, Plus, Trash2 } from 'lucide-vue-next';
+import { Check, Clock, Pencil, Plus, Trash2 } from 'lucide-vue-next';
 import { TIME_BLOCK_CATEGORIES, type DailyTimeBlock } from '@myplanner/shared';
 import { useDailyPlannerStore } from '@/stores/daily-planner.store';
 import { useToast } from '@/composables/useToast';
@@ -16,6 +16,7 @@ const store = useDailyPlannerStore();
 const toast = useToast();
 
 const showForm = ref(false);
+const editingBlockId = ref<string | null>(null);
 const submitting = ref(false);
 const deletingBlock = ref<DailyTimeBlock | null>(null);
 
@@ -40,6 +41,7 @@ const CATEGORY_COLORS: Record<string, string> = {
 const availableTasks = computed(() => store.tasks.filter((t) => t.status !== 'done'));
 
 function openAddForm() {
+  editingBlockId.value = null;
   const last = store.timeBlocks[store.timeBlocks.length - 1];
   if (last) {
     form.startTime = last.endTime;
@@ -56,6 +58,21 @@ function openAddForm() {
   showForm.value = true;
 }
 
+function openEditForm(block: DailyTimeBlock) {
+  editingBlockId.value = block.id;
+  form.startTime = block.startTime;
+  form.endTime = block.endTime;
+  form.title = block.title;
+  form.category = block.category;
+  form.taskId = block.taskId ?? '';
+  showForm.value = true;
+}
+
+function closeForm() {
+  showForm.value = false;
+  editingBlockId.value = null;
+}
+
 async function handleCreate() {
   if (!form.title.trim()) return;
   if (form.endTime <= form.startTime) {
@@ -64,17 +81,30 @@ async function handleCreate() {
   }
   submitting.value = true;
   try {
-    await store.addTimeBlock({
-      startTime: form.startTime,
-      endTime: form.endTime,
-      title: form.title.trim(),
-      category: form.category,
-      taskId: form.taskId || null,
-      completed: false,
-    });
-    showForm.value = false;
+    if (editingBlockId.value) {
+      await store.updateTimeBlock(editingBlockId.value, {
+        startTime: form.startTime,
+        endTime: form.endTime,
+        title: form.title.trim(),
+        category: form.category,
+        taskId: form.taskId || null,
+      });
+    } else {
+      await store.addTimeBlock({
+        startTime: form.startTime,
+        endTime: form.endTime,
+        title: form.title.trim(),
+        category: form.category,
+        taskId: form.taskId || null,
+        completed: false,
+      });
+    }
+    closeForm();
   } catch (err) {
-    toast.error('Could not add time block', err instanceof Error ? err.message : undefined);
+    toast.error(
+      editingBlockId.value ? 'Could not update time block' : 'Could not add time block',
+      err instanceof Error ? err.message : undefined,
+    );
   } finally {
     submitting.value = false;
   }
@@ -122,7 +152,7 @@ function linkedTaskTitle(taskId: string | null): string | null {
           size="sm"
           type="button"
           class="no-print"
-          @click="showForm ? (showForm = false) : openAddForm()"
+          @click="showForm ? closeForm() : openAddForm()"
         >
           <Plus class="size-3.5" />
           <span>{{ showForm ? 'Close' : 'Add Block' }}</span>
@@ -140,11 +170,11 @@ function linkedTaskTitle(taskId: string | null): string | null {
         <div class="grid grid-cols-2 gap-2.5">
           <div class="space-y-1">
             <label class="text-xs font-medium text-muted-foreground">Start</label>
-            <Input v-model="form.startTime" type="time" required class="font-mono text-xs" />
+            <Input v-model="form.startTime" type="time" required class="tabular-nums text-xs" />
           </div>
           <div class="space-y-1">
             <label class="text-xs font-medium text-muted-foreground">End</label>
-            <Input v-model="form.endTime" type="time" required class="font-mono text-xs" />
+            <Input v-model="form.endTime" type="time" required class="tabular-nums text-xs" />
           </div>
         </div>
 
@@ -177,9 +207,9 @@ function linkedTaskTitle(taskId: string | null): string | null {
         </div>
 
         <div class="flex justify-end gap-2">
-          <Button type="button" variant="ghost" size="sm" @click="showForm = false">Cancel</Button>
+          <Button type="button" variant="ghost" size="sm" @click="closeForm">Cancel</Button>
           <Button type="submit" size="sm" :disabled="submitting || !form.title.trim()">
-            {{ submitting ? 'Adding…' : 'Save Block' }}
+            {{ submitting ? 'Saving…' : editingBlockId ? 'Update Block' : 'Save Block' }}
           </Button>
         </div>
       </form>
@@ -210,7 +240,7 @@ function linkedTaskTitle(taskId: string | null): string | null {
 
           <div class="flex-1 min-w-0 space-y-1">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-mono text-xs font-medium text-muted-foreground tabular-nums">
+              <span class="text-xs font-medium text-muted-foreground tabular-nums">
                 {{ block.startTime }} – {{ block.endTime }}
               </span>
               <Badge variant="secondary" class="text-[10px] py-0 px-2">
@@ -248,6 +278,16 @@ function linkedTaskTitle(taskId: string | null): string | null {
             >
               <Check class="size-3.5" />
             </button>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              type="button"
+              aria-label="Edit time block"
+              class="opacity-0 group-hover:opacity-100 focus:opacity-100 text-muted-foreground hover:text-foreground"
+              @click="openEditForm(block)"
+            >
+              <Pencil class="size-3.5" />
+            </Button>
             <Button
               variant="ghost"
               size="icon-sm"

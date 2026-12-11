@@ -1,7 +1,27 @@
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue';
-import { Database, KeyRound, Save, ShieldCheck, SlidersHorizontal } from 'lucide-vue-next';
-import type { HolidayRegionPref, ThemePreference } from '@myplanner/shared';
+import { computed, onMounted, reactive, ref } from 'vue';
+import {
+  ArrowDown,
+  ArrowUp,
+  Database,
+  Eye,
+  EyeOff,
+  KeyRound,
+  LayoutGrid,
+  RotateCcw,
+  Save,
+  ShieldCheck,
+  SlidersHorizontal,
+} from 'lucide-vue-next';
+import {
+  DASHBOARD_WIDGET_LABELS,
+  DEFAULT_DASHBOARD_LAYOUT,
+  normalizeDashboardLayout,
+  type DashboardWidgetConfig,
+  type DashboardWidgetId,
+  type HolidayRegionPref,
+  type ThemePreference,
+} from '@myplanner/shared';
 import { useAuthStore } from '@/stores/auth.store';
 import { useSettingsStore } from '@/stores/settings.store';
 import { useToast } from '@/composables/useToast';
@@ -32,7 +52,46 @@ const passphraseForm = reactive({
 });
 
 const savingPassphrase = ref(false);
+const savingLayout = ref(false);
 const seeding = ref(false);
+
+const orderedWidgets = computed<DashboardWidgetConfig[]>(() =>
+  normalizeDashboardLayout(settingsStore.settings?.dashboardLayout),
+);
+
+async function persistWidgetLayout(next: DashboardWidgetConfig[]) {
+  const normalized = next.map((item, idx) => ({ ...item, order: idx }));
+  savingLayout.value = true;
+  try {
+    await settingsStore.updateSettings({ dashboardLayout: normalized });
+  } catch (err) {
+    toast.error('Could not save Today layout', err instanceof Error ? err.message : undefined);
+  } finally {
+    savingLayout.value = false;
+  }
+}
+
+async function toggleWidget(id: DashboardWidgetId) {
+  const next = orderedWidgets.value.map((w) =>
+    w.id === id ? { ...w, visible: !w.visible } : { ...w },
+  );
+  await persistWidgetLayout(next);
+}
+
+async function moveWidget(index: number, delta: -1 | 1) {
+  const target = index + delta;
+  if (target < 0 || target >= orderedWidgets.value.length) return;
+  const copy = orderedWidgets.value.map((w) => ({ ...w }));
+  const [moved] = copy.splice(index, 1);
+  if (!moved) return;
+  copy.splice(target, 0, moved);
+  await persistWidgetLayout(copy);
+}
+
+async function resetWidgetLayout() {
+  await persistWidgetLayout(DEFAULT_DASHBOARD_LAYOUT.map((w) => ({ ...w })));
+  toast.success('Today Command Center layout reset');
+}
 
 function hydrateForm() {
   const s = settingsStore.settings;
@@ -200,13 +259,83 @@ async function handleReseed() {
           </div>
 
           <div class="flex items-center justify-between pt-2">
-            <Badge variant="outline" class="font-mono text-[11px]">Currency: MYR (RM)</Badge>
+            <Badge variant="outline" class="text-[11px]">Currency: MYR (RM)</Badge>
             <Button type="submit" size="sm" :disabled="settingsStore.saving">
               <Save class="size-3.5" />
               <span>{{ settingsStore.saving ? 'Saving…' : 'Save Preferences' }}</span>
             </Button>
           </div>
         </form>
+      </CardContent>
+    </Card>
+
+    <!-- Today Command Center Widget Layout -->
+    <Card>
+      <CardHeader class="flex-row items-start justify-between space-y-0">
+        <div class="space-y-1">
+          <CardTitle class="flex items-center gap-2 text-base">
+            <LayoutGrid class="size-4 text-primary" />
+            <span>Today Command Center Layout</span>
+          </CardTitle>
+          <CardDescription>
+            Show, hide, or reorder the modules displayed on your primary Today (/) page.
+          </CardDescription>
+        </div>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          class="h-8 text-xs text-muted-foreground"
+          :disabled="savingLayout"
+          @click="resetWidgetLayout"
+        >
+          <RotateCcw class="size-3.5" />
+          <span>Reset</span>
+        </Button>
+      </CardHeader>
+      <CardContent>
+        <div class="space-y-2">
+          <div
+            v-for="(item, idx) in orderedWidgets"
+            :key="item.id"
+            class="flex items-center justify-between gap-2 rounded-lg border border-border bg-background/70 px-3 py-2 text-sm"
+          >
+            <button
+              type="button"
+              class="inline-flex items-center gap-2.5 font-medium text-left truncate cursor-pointer"
+              :class="item.visible ? 'text-foreground' : 'text-muted-foreground line-through'"
+              :disabled="savingLayout"
+              @click="toggleWidget(item.id)"
+            >
+              <Eye v-if="item.visible" class="size-4 text-primary shrink-0" />
+              <EyeOff v-else class="size-4 text-muted-foreground shrink-0" />
+              <span class="truncate">{{ DASHBOARD_WIDGET_LABELS[item.id] }}</span>
+            </button>
+
+            <div class="flex items-center gap-1 shrink-0">
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                type="button"
+                aria-label="Move module up"
+                :disabled="idx === 0 || savingLayout"
+                @click="moveWidget(idx, -1)"
+              >
+                <ArrowUp class="size-3.5" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                type="button"
+                aria-label="Move module down"
+                :disabled="idx === orderedWidgets.length - 1 || savingLayout"
+                @click="moveWidget(idx, 1)"
+              >
+                <ArrowDown class="size-3.5" />
+              </Button>
+            </div>
+          </div>
+        </div>
       </CardContent>
     </Card>
 

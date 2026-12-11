@@ -56,7 +56,7 @@ onMounted(async () => {
       <Card class="bg-journal-dots">
         <CardHeader class="flex-row items-start justify-between space-y-0">
           <div class="space-y-1">
-            <Badge variant="default" class="font-mono text-[11px]">Annual Consolidated Report</Badge>
+            <Badge variant="default" class="text-[11px]">Annual Consolidated Report</Badge>
             <CardTitle class="font-editorial text-3xl font-medium">
               {{ store.yearSummary.year }} Year in Review
             </CardTitle>
@@ -82,7 +82,7 @@ onMounted(async () => {
         <Card>
           <CardContent class="p-4 space-y-1">
             <p class="text-xs text-muted-foreground">Tasks Completed</p>
-            <p class="font-mono text-2xl font-medium tabular-nums">
+            <p class="text-2xl font-medium tabular-nums">
               {{ store.yearSummary.tasksCompleted }}
             </p>
             <p class="text-[11px] text-muted-foreground">
@@ -93,7 +93,7 @@ onMounted(async () => {
         <Card>
           <CardContent class="p-4 space-y-1">
             <p class="text-xs text-muted-foreground">2027 Goals Completed</p>
-            <p class="font-mono text-2xl font-medium tabular-nums text-primary">
+            <p class="text-2xl font-medium tabular-nums text-primary">
               {{ store.yearSummary.goalsCompleted }} / {{ store.yearSummary.goalsTotal }}
             </p>
             <p class="text-[11px] text-muted-foreground">Across all horizons</p>
@@ -102,7 +102,7 @@ onMounted(async () => {
         <Card>
           <CardContent class="p-4 space-y-1">
             <p class="text-xs text-muted-foreground">Habit Check-ins</p>
-            <p class="font-mono text-2xl font-medium tabular-nums">
+            <p class="text-2xl font-medium tabular-nums">
               {{ store.yearSummary.habitCheckInsTotal }}
             </p>
             <p class="text-[11px] text-muted-foreground">
@@ -114,12 +114,18 @@ onMounted(async () => {
         <Card>
           <CardContent class="p-4 space-y-1">
             <p class="text-xs text-muted-foreground">2027 Net Savings (MYR)</p>
-            <p class="font-mono text-2xl font-medium tabular-nums text-primary">
+            <p class="text-2xl font-medium tabular-nums text-primary">
               {{ formatMYR(store.yearSummary.netSavingsSen) }}
             </p>
-            <p class="text-[11px] text-muted-foreground font-mono">
-              In {{ formatMYR(store.yearSummary.totalIncomeSen, { compact: true }) }} · Out
-              {{ formatMYR(store.yearSummary.totalExpenseSen, { compact: true }) }}
+            <p class="text-[11px] text-muted-foreground">
+              In
+              <span class="tabular-nums">{{
+                formatMYR(store.yearSummary.totalIncomeSen, { compact: true })
+              }}</span>
+              · Out
+              <span class="tabular-nums">{{
+                formatMYR(store.yearSummary.totalExpenseSen, { compact: true })
+              }}</span>
             </p>
           </CardContent>
         </Card>
@@ -147,19 +153,19 @@ onMounted(async () => {
               <tbody class="divide-y divide-border/70">
                 <tr v-for="row in store.yearSummary.months" :key="row.month">
                   <td class="py-2.5 pr-3 font-medium">{{ monthName(row.month) }}</td>
-                  <td class="py-2.5 px-2 text-center font-mono text-xs">
-                    <Badge v-if="row.rating !== null" variant="default" class="font-mono text-[11px]">
+                  <td class="py-2.5 px-2 text-center text-xs tabular-nums">
+                    <Badge v-if="row.rating !== null" variant="default" class="text-[11px] tabular-nums">
                       {{ row.rating }}/10
                     </Badge>
                     <span v-else class="text-muted-foreground">—</span>
                   </td>
-                  <td class="py-2.5 px-2 text-right font-mono text-xs tabular-nums">
+                  <td class="py-2.5 px-2 text-right text-xs tabular-nums">
                     {{ row.habitCheckIns }}
                   </td>
-                  <td class="py-2.5 px-2 text-right font-mono text-xs tabular-nums">
+                  <td class="py-2.5 px-2 text-right text-xs tabular-nums">
                     {{ row.journalCount }}
                   </td>
-                  <td class="py-2.5 px-2 text-right font-mono text-xs tabular-nums">
+                  <td class="py-2.5 px-2 text-right text-xs tabular-nums">
                     {{ formatMYR(row.netSavingsSen) }}
                   </td>
                   <td class="py-2.5 pl-4 text-xs text-muted-foreground max-w-xs truncate">

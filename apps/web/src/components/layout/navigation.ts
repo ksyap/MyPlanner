@@ -5,9 +5,9 @@ import {
   CheckSquare,
   Compass,
   Flame,
-  LayoutDashboard,
   Settings,
   Sparkles,
+  Sun,
   Wallet,
 } from 'lucide-vue-next';
 
@@ -25,22 +25,23 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   {
     id: 'dashboard',
-    label: 'Dashboard',
-    shortLabel: 'Home',
+    label: 'Today',
+    shortLabel: 'Today',
     to: '/',
-    icon: LayoutDashboard,
+    icon: Sun,
     group: 'daily',
-    description: 'Daily overview, priorities, habits, goals, and monthly MYR snapshot.',
+    description:
+      'Actionable Today Command Center with weekly strip, priorities, time blocks, habit grid, Pomodoro, and reflection.',
     phase: 'Phase 3B',
   },
   {
     id: 'today',
     label: 'Daily Planner',
-    shortLabel: 'Today',
+    shortLabel: 'Planner',
     to: '/today',
     icon: CheckSquare,
     group: 'daily',
-    description: 'Time-blocked schedule, Top 3 Priorities, tasks, highlights, and carryover.',
+    description: 'Dedicated printable day sheet with time blocks, priorities, highlights, and carryover.',
     phase: 'Phase 3A',
   },
   {
@@ -115,4 +116,4 @@ export const NAV_ITEMS: NavItem[] = [
   },
 ];
 
-export const MOBILE_PRIMARY_IDS = ['dashboard', 'today', 'calendar', 'habits'] as const;
+export const MOBILE_PRIMARY_IDS = ['dashboard', 'calendar', 'habits', 'journal'] as const;

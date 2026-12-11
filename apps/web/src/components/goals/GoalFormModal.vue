@@ -242,11 +242,11 @@ function handleConfirmedDelete() {
           <div class="grid grid-cols-2 gap-3">
             <div class="space-y-1">
               <Label for="goal-start">Start Date</Label>
-              <Input id="goal-start" v-model="form.startDate" type="date" class="font-mono text-xs" />
+              <Input id="goal-start" v-model="form.startDate" type="date" class="text-xs tabular-nums" />
             </div>
             <div class="space-y-1">
               <Label for="goal-target">Target Date</Label>
-              <Input id="goal-target" v-model="form.targetDate" type="date" class="font-mono text-xs" />
+              <Input id="goal-target" v-model="form.targetDate" type="date" class="text-xs tabular-nums" />
             </div>
           </div>
 
@@ -263,7 +263,7 @@ function handleConfirmedDelete() {
               </select>
             </div>
             <div v-if="form.progressMode === 'manual'" class="space-y-1">
-              <div class="flex justify-between text-xs font-mono">
+              <div class="flex justify-between text-xs tabular-nums">
                 <span class="text-muted-foreground">Manual Progress</span>
                 <span>{{ form.manualProgress }}%</span>
               </div>

@@ -125,7 +125,7 @@ const months = computed(() => {
         >
           {{ month.name }}
         </button>
-        <span class="font-mono text-[11px] text-muted-foreground">
+        <span class="text-[11px] text-muted-foreground tabular-nums">
           {{ month.monthHolidays.length }} holiday{{ month.monthHolidays.length === 1 ? '' : 's' }}
         </span>
       </div>
@@ -134,7 +134,7 @@ const months = computed(() => {
         <span
           v-for="(w, i) in WEEKDAYS"
           :key="`${month.name}-w-${i}`"
-          class="text-[10px] font-mono uppercase text-muted-foreground/80 py-0.5"
+          class="text-[10px] font-medium uppercase tracking-wider text-muted-foreground/80 py-0.5"
         >
           {{ w }}
         </span>
@@ -155,7 +155,7 @@ const months = computed(() => {
             "
             :class="
               cn(
-                'relative flex flex-col items-center justify-center h-7 rounded-md text-xs font-mono tabular-nums transition-colors cursor-pointer',
+                'relative flex flex-col items-center justify-center h-7 rounded-md text-xs tabular-nums transition-colors cursor-pointer',
                 cell.isToday
                   ? 'bg-primary text-primary-foreground font-semibold'
                   : cell.holidays.length > 0
@@ -191,7 +191,7 @@ const months = computed(() => {
           class="flex items-center justify-between gap-2 text-[11px] text-muted-foreground"
         >
           <span class="truncate">{{ h.name }}</span>
-          <span class="font-mono shrink-0 text-warm">{{ h.date.slice(8, 10) }}</span>
+          <span class="shrink-0 text-warm tabular-nums">{{ h.date.slice(8, 10) }}</span>
         </p>
       </div>
     </section>

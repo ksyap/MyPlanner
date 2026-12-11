@@ -65,7 +65,7 @@ MyPlanner/
 │       └── src/
 │           ├── index.ts
 │           ├── constants/
-│           │   ├── defaults.ts       # Default timezone, currency (MYR), dashboard widgets, categories
+│           │   ├── defaults.ts       # Default timezone, currency (MYR), Today widgets, categories
 │           │   └── holidays-2027.ts  # Verified 2027 Malaysian National + KL + Selangor holidays
 │           ├── dates/
 │           │   ├── my-time.ts        # Asia/Kuala_Lumpur (UTC+8) formatting, todayISO(), month/quarter helpers
@@ -177,7 +177,7 @@ MyPlanner/
 │           │   ├── ui/               # shadcn-vue primitives (button, card, dialog, input, select, ...)
 │           │   ├── layout/           # AppShell, DesktopSidebar, MobileNav, TopBar, ThemeToggle
 │           │   ├── shared/           # EmptyState, LoadingSkeleton, ConfirmDialog, MarkdownEditor
-│           │   ├── dashboard/        # Widget cards & layout customizer
+│           │   ├── today/            # WeeklyStripNav, TodayExecutionCard, TodayWeeklyHabitGrid, PomodoroFocusCard, DailyReflectionPreviewCard
 │           │   ├── daily/            # TimeBlocks, TopPriorities, TaskList, Highlights, Carryover
 │           │   ├── calendar/         # FullCalendar wrapper, 2027 Year Grid, EventModal, HolidaysDrawer
 │           │   ├── goals/            # GoalCard, GoalFormDialog, MilestoneChecklist
@@ -285,8 +285,19 @@ erDiagram
 
 - **Visual System:** Warm, calm minimalist aesthetic inspired by Apple & Notion — off-white paper canvas (`#FAF9F7`) in light mode, deep slate-charcoal (`#111214`) in dark mode, subtle `1px` borders, soft elevation, generous whitespace, and clear typographic hierarchy (`Inter` / system sans + `JetBrains Mono` for tabular MYR figures and timestamps).
 - **Navigation:**
-  - **Desktop (`lg+`):** Collapsible left sidebar with Today quick-badge, 8 core module links, Settings, and theme toggle.
-  - **Mobile / Tablet:** Clean sticky top header + compact bottom tab bar (Dashboard, Today, Calendar, Habits, More drawer for Goals, Journal, Finance, Reviews, Settings).
+  - **Desktop (`lg+`):** Collapsible left sidebar with `Today` (`/`) as the primary execution landing page, plus Daily Planner (`/today`), Calendar, Goals, Habits, Journal, Finance (MYR), Reviews, Settings, and theme toggle.
+  - **Mobile / Tablet:** Clean sticky top header + compact bottom tab bar (`Today`, `Calendar`, `Habits`, `Journal`, and `More` drawer for Daily Planner, Goals, Finance, Reviews, Settings).
+- **Module A — "Today" Command Center (`/`):**
+  - **Header & Context:** Current date & day of week (`Asia/Kuala_Lumpur`), personalized greeting, and daily affirmation/quote.
+  - **Weekly Strip Navigation:** Interactive 7-day horizontal strip (`Mon 12`–`Sun 18`) with prev/next week arrows and **"Jump to Today"** button. Selecting any day updates Priorities, Schedule, Tasks, Habits, Reflection, Upcoming Events, Goals, and Monthly Financial Snapshot.
+  - **Customizable Modules (persisted in `settings.dashboardLayoutJson`):**
+    1. `priorities` — **Today's Priorities, Tasks & Time-Block Schedule** (Top 3 Daily Priorities, daily task checklist, yesterday's unfinished task carryover banner with one-click carry over, and integrated Time-Block Schedule with inline add/edit/complete).
+    2. `habits` — **Interactive Weekly Habit Grid** (habits as rows, `Mon–Sun` of selected week as columns, direct one-click check/uncheck, and current streak counters).
+    3. `focus` — **Focus Session (Pomodoro Tool)** (configurable `25/5` and `50/10` intervals, start/pause/reset/skip, daily session counter, and optional link to one of Today's Priorities/Tasks).
+    4. `reflection` — **Daily Reflection Preview & Journal Link** (selected-date mood, gratitude, snippet or inline quick-capture prompt, plus direct link to `/journal?date=YYYY-MM-DD`).
+    5. `events` — **Upcoming Events & Malaysian Holidays** (next 14 days of calendar events and observed Malaysian holidays).
+    6. `goals` — **Active Goal Progress** (compact progress bars for active Q1–Q4 / Annual 2027 goals).
+    7. `finance` — **Current Month Financial Snapshot (MYR)** (Month-to-Date Spending vs. Monthly Budget progress bar, Net Savings, and Income in `RM`).
 - **Interaction Polish:** Skeleton loaders, thoughtful empty states with one-click CTAs, destructive action confirmation modals, toast feedback, keyboard-friendly forms, optimistic updates on task/habit checkboxes, and search/filter controls across Tasks, Journal, Goals, and Finance.
 
 ---
@@ -308,10 +319,10 @@ Each phase ends with full `pnpm -r typecheck`, `pnpm -r test`, dev-server smoke 
 3. **Phase 3A — Core Daily & Task Slice:**
    - Implement `tasks`, `daily_plans`, and `daily_time_blocks` repositories, Hono RPC routes, and Vitest tests.
    - Build Daily Planner (`/today` and `/day/:date`) with time-blocked schedule, Top 3 Daily Priorities, full task CRUD/filtering, Daily Highlights, Tomorrow's Priorities carryover (with one-click move to tomorrow), optimistic Pinia stores, and print styling.
-4. **Phase 3B — Calendar & Dashboard Slice:**
-   - Implement `events`, `holidays`, and `dashboard` aggregation APIs + recurrence expansion + Vitest tests.
+4. **Phase 3B — Calendar & Today Command Center Slice:**
+   - Implement `events`, `holidays`, and `dashboard` (Today Command Center) aggregation APIs + recurrence expansion + Vitest tests (returning active-date tasks, yesterday carryover counts, time blocks, interactive weekly habit grid + streaks, journal reflection preview, upcoming events/holidays, active goals, and MYR financial snapshot).
    - Build Calendar (`/calendar`) with FullCalendar (Monthly/Weekly/Daily) + custom 2027 12-month Year Overview grid, event CRUD with colour categories & recurrence, and Malaysian 2027 holiday management panel.
-   - Build customizable Dashboard (`/`) with `Asia/Kuala_Lumpur` greeting, daily affirmation, 5 summary widgets, and widget visibility/order customization persisted in `settings`.
+   - Build actionable **"Today" Command Center (`/`)** with `Asia/Kuala_Lumpur` greeting, daily affirmation, interactive 7-day Weekly Strip Navigation (`Jump to Today`), Priorities/Tasks + Time-Block Schedule + Carryover banner, Interactive Weekly Habit Grid, Focus Session Pomodoro timer, Daily Reflection preview with `/journal?date=` link, Upcoming Events/Holidays, Active Goal Progress, MYR Financial Snapshot (MTD Spending vs. Budget + Net Savings), and widget visibility/order customization persisted in `settings`.
 5. **Phase 4A — Goals & Habit Tracker:**
    - Implement `goals`, `goal_milestones`, `habits`, and `habit_logs` APIs, streak engine, and Vitest tests.
    - Build Goals (`/goals`) supporting Annual (2027) / Quarterly (Q1–Q4) / Monthly horizons, categories, milestone checklists, and auto/manual progress calculation.

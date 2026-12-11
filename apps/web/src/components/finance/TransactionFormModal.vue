@@ -195,13 +195,13 @@ function handleConfirmedDelete() {
                 type="text"
                 inputmode="decimal"
                 placeholder="0.00"
-                class="font-mono"
+                class="tabular-nums"
                 required
               />
             </div>
             <div class="space-y-1">
               <Label for="tx-date">Date</Label>
-              <Input id="tx-date" v-model="form.date" type="date" class="font-mono text-xs" required />
+              <Input id="tx-date" v-model="form.date" type="date" class="text-xs tabular-nums" required />
             </div>
           </div>
 

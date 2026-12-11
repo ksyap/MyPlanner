@@ -67,7 +67,7 @@ async function handleDemote(task: Task) {
             Choose the three outcomes that would make today meaningful.
           </CardDescription>
         </div>
-        <Badge variant="warm" class="font-mono text-[11px] tabular-nums">
+        <Badge variant="warm" class="text-[11px] tabular-nums">
           {{ store.topPriorities.filter((t) => t.status === 'done').length }} /
           {{ Math.max(store.topPriorities.length, 3) }}
         </Badge>
@@ -101,7 +101,7 @@ async function handleDemote(task: Task) {
           @click="handleToggle(task)"
         >
           <Check v-if="task.status === 'done'" class="size-3" />
-          <span v-else class="font-mono text-[10px] text-muted-foreground">
+          <span v-else class="text-[10px] font-medium text-muted-foreground tabular-nums">
             {{ task.topPriorityRank ?? idx + 1 }}
           </span>
         </button>
@@ -144,7 +144,7 @@ async function handleDemote(task: Task) {
         :key="`empty-${slot}`"
         class="hidden print:flex items-center gap-3 rounded-xl border border-dashed border-border/80 px-3 py-2.5 text-xs text-muted-foreground"
       >
-        <span class="font-mono">{{ store.topPriorities.length + slot }}.</span>
+        <span class="tabular-nums">{{ store.topPriorities.length + slot }}.</span>
         <span class="flex-1 border-b border-dotted border-border h-3" />
       </div>
 

@@ -43,7 +43,7 @@ function insertSnippet(snippet: string) {
       <div class="flex items-center gap-1 text-xs">
         <button
           type="button"
-          class="rounded px-2 py-0.5 text-muted-foreground hover:bg-accent hover:text-foreground font-mono cursor-pointer"
+          class="rounded px-2 py-0.5 text-muted-foreground hover:bg-accent hover:text-foreground font-medium cursor-pointer"
           title="Insert heading"
           @click="insertSnippet('## ')"
         >
@@ -124,7 +124,7 @@ function insertSnippet(snippet: string) {
         :value="props.modelValue"
         :placeholder="props.placeholder"
         :class="[
-          'w-full resize-y bg-transparent p-3.5 text-sm text-foreground font-mono leading-relaxed focus:outline-none',
+          'w-full resize-y bg-transparent p-3.5 text-sm text-foreground leading-relaxed focus:outline-none',
           props.minHeightClass,
         ]"
         @input="onInput"

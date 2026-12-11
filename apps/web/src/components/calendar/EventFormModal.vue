@@ -202,22 +202,22 @@ function handleConfirmedDelete() {
           <div class="grid grid-cols-2 gap-3">
             <div class="space-y-1">
               <Label for="evt-start-date">Start Date</Label>
-              <Input id="evt-start-date" v-model="form.startDate" type="date" class="font-mono text-xs" required />
+              <Input id="evt-start-date" v-model="form.startDate" type="date" class="text-xs tabular-nums" required />
             </div>
             <div class="space-y-1">
               <Label for="evt-end-date">End Date</Label>
-              <Input id="evt-end-date" v-model="form.endDate" type="date" class="font-mono text-xs" required />
+              <Input id="evt-end-date" v-model="form.endDate" type="date" class="text-xs tabular-nums" required />
             </div>
           </div>
 
           <div v-if="!form.allDay" class="grid grid-cols-2 gap-3">
             <div class="space-y-1">
               <Label for="evt-start-time">Start Time</Label>
-              <Input id="evt-start-time" v-model="form.startTime" type="time" class="font-mono text-xs" required />
+              <Input id="evt-start-time" v-model="form.startTime" type="time" class="text-xs tabular-nums" required />
             </div>
             <div class="space-y-1">
               <Label for="evt-end-time">End Time</Label>
-              <Input id="evt-end-time" v-model="form.endTime" type="time" class="font-mono text-xs" required />
+              <Input id="evt-end-time" v-model="form.endTime" type="time" class="text-xs tabular-nums" required />
             </div>
           </div>
 
@@ -261,7 +261,7 @@ function handleConfirmedDelete() {
               id="evt-until"
               v-model="form.recurrenceUntil"
               type="date"
-              class="font-mono text-xs"
+              class="text-xs tabular-nums"
             />
           </div>
 

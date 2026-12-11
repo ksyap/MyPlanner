@@ -87,7 +87,7 @@ function cellBgClass(ratio: number) {
           <select
             v-model="selectedMonth"
             aria-label="Select heatmap month"
-            class="h-8 rounded-lg border border-input bg-background px-2 font-mono text-xs"
+            class="h-8 rounded-lg border border-input bg-background px-2 text-xs tabular-nums"
           >
             <option v-for="m in monthOptions" :key="m" :value="m">{{ m }}</option>
           </select>
@@ -100,7 +100,7 @@ function cellBgClass(ratio: number) {
         <span
           v-for="w in WEEKDAYS"
           :key="w"
-          class="text-[11px] font-mono text-muted-foreground pb-1"
+          class="text-[11px] font-medium text-muted-foreground pb-1"
         >
           {{ w }}
         </span>
@@ -112,7 +112,7 @@ function cellBgClass(ratio: number) {
             :title="`${cell.date}: ${cell.count} check-in(s)`"
             :class="
               cn(
-                'flex flex-col items-center justify-center h-10 rounded-lg font-mono text-xs transition-colors',
+                'flex flex-col items-center justify-center h-10 rounded-lg text-xs tabular-nums transition-colors',
                 cellBgClass(cell.ratio),
               )
             "

@@ -84,7 +84,7 @@ async function handleSubmit() {
     <div class="flex items-center justify-between max-w-5xl w-full mx-auto">
       <div class="flex items-center gap-2.5">
         <span
-          class="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-mono text-xs font-semibold shadow-xs"
+          class="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground text-xs font-semibold tabular-nums shadow-xs"
         >
           27
         </span>
@@ -97,10 +97,10 @@ async function handleSubmit() {
       <Card class="shadow-md border-border/90">
         <CardHeader class="space-y-2 pb-4">
           <div class="flex items-center gap-2">
-            <Badge variant="default" class="font-mono text-[11px]">
+            <Badge variant="default" class="text-[11px]">
               {{ isSetupMode ? 'First-Time Setup' : 'Private Access' }}
             </Badge>
-            <Badge variant="outline" class="font-mono text-[11px]">MYT · 2027</Badge>
+            <Badge variant="outline" class="text-[11px] tabular-nums">MYT · 2027</Badge>
           </div>
           <CardTitle class="font-editorial text-2xl sm:text-3xl font-medium">
             {{ isSetupMode ? 'Prepare your 2027 workspace' : 'Unlock your 2027 planner' }}
@@ -185,7 +185,7 @@ async function handleSubmit() {
       </Card>
     </main>
 
-    <footer class="text-center text-xs text-muted-foreground font-mono">
+    <footer class="text-center text-xs text-muted-foreground">
       Private Single-User Edition · Asia/Kuala_Lumpur · MYR
     </footer>
   </div>

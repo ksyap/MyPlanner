@@ -5,8 +5,10 @@ export const PLANNER_YEAR = 2027 as const;
 
 export const DASHBOARD_WIDGET_IDS = [
   'priorities',
-  'events',
   'habits',
+  'focus',
+  'reflection',
+  'events',
   'goals',
   'finance',
 ] as const;
@@ -21,11 +23,53 @@ export interface DashboardWidgetConfig {
 
 export const DEFAULT_DASHBOARD_LAYOUT: DashboardWidgetConfig[] = [
   { id: 'priorities', visible: true, order: 0 },
-  { id: 'events', visible: true, order: 1 },
-  { id: 'habits', visible: true, order: 2 },
-  { id: 'goals', visible: true, order: 3 },
-  { id: 'finance', visible: true, order: 4 },
+  { id: 'habits', visible: true, order: 1 },
+  { id: 'focus', visible: true, order: 2 },
+  { id: 'reflection', visible: true, order: 3 },
+  { id: 'events', visible: true, order: 4 },
+  { id: 'goals', visible: true, order: 5 },
+  { id: 'finance', visible: true, order: 6 },
 ];
+
+export const DASHBOARD_WIDGET_LABELS: Record<DashboardWidgetId, string> = {
+  priorities: "Today's Priorities, Tasks & Schedule",
+  habits: 'Interactive Weekly Habit Grid',
+  focus: 'Focus Session (Pomodoro)',
+  reflection: 'Daily Reflection & Journal',
+  events: 'Upcoming Events & Holidays',
+  goals: 'Active Goal Progress',
+  finance: 'Monthly Financial Snapshot (MYR)',
+};
+
+/**
+ * Normalizes a persisted Today Command Center widget layout, preserving custom
+ * visibility and order while appending any newly introduced default widgets.
+ */
+export function normalizeDashboardLayout(
+  saved: readonly DashboardWidgetConfig[] | null | undefined,
+): DashboardWidgetConfig[] {
+  if (!saved || saved.length === 0) {
+    return DEFAULT_DASHBOARD_LAYOUT.map((w) => ({ ...w }));
+  }
+
+  const seen = new Set<DashboardWidgetId>();
+  const sorted = [...saved]
+    .sort((a, b) => a.order - b.order)
+    .filter((item) => {
+      if (seen.has(item.id)) return false;
+      seen.add(item.id);
+      return true;
+    })
+    .map((item) => ({ id: item.id, visible: item.visible, order: item.order }));
+
+  for (const fallback of DEFAULT_DASHBOARD_LAYOUT) {
+    if (!seen.has(fallback.id)) {
+      sorted.push({ ...fallback });
+    }
+  }
+
+  return sorted.map((item, idx) => ({ ...item, order: idx }));
+}
 
 export const DAILY_AFFIRMATIONS: readonly string[] = [
   'Small, deliberate steps today shape the entire year.',

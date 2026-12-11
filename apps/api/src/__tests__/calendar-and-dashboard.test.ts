@@ -142,9 +142,25 @@ describe('Calendar Events, Holidays & Dashboard API', () => {
     expect(toggled.holiday.isObserved).toBe(false);
   });
 
-  it('aggregates live Dashboard summary across tasks, upcoming events, and MY holidays', async () => {
+  it('aggregates live Today Command Center summary across tasks, carryover, time blocks, weekly habits, reflection, events, and MY holidays', async () => {
     const { app } = createApp();
 
+    // Unfinished task from yesterday (2027-01-31) to trigger carryover banner
+    await app.request(
+      '/api/tasks',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: cookie },
+        body: JSON.stringify({
+          title: 'Wrap up Jan receipts',
+          scheduledDate: '2027-01-31',
+          isTopPriority: false,
+        }),
+      },
+      ctx.env,
+    );
+
+    // Top priority for active date (2027-02-01)
     await app.request(
       '/api/tasks',
       {
@@ -154,6 +170,63 @@ describe('Calendar Events, Holidays & Dashboard API', () => {
           title: 'Finish Q1 budget',
           scheduledDate: '2027-02-01',
           isTopPriority: true,
+        }),
+      },
+      ctx.env,
+    );
+
+    // Time block for active date
+    await app.request(
+      '/api/daily-plans/2027-02-01/time-blocks',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: cookie },
+        body: JSON.stringify({
+          startTime: '09:00',
+          endTime: '10:30',
+          title: 'Deep Focus: Q1 Plan',
+          category: 'Deep Focus',
+        }),
+      },
+      ctx.env,
+    );
+
+    // Habit + check-in on 2027-02-01
+    const habitRes = await app.request(
+      '/api/habits',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: cookie },
+        body: JSON.stringify({
+          name: 'Morning Walk',
+          frequencyType: 'daily',
+          targetPerWeek: 7,
+        }),
+      },
+      ctx.env,
+    );
+    const { habit } = (await habitRes.json()) as { habit: { id: string } };
+    await app.request(
+      `/api/habits/${habit.id}/logs`,
+      {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Cookie: cookie },
+        body: JSON.stringify({ date: '2027-02-01', completed: true }),
+      },
+      ctx.env,
+    );
+
+    // Journal entry for 2027-02-01
+    await app.request(
+      '/api/journal/2027-02-01',
+      {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Cookie: cookie },
+        body: JSON.stringify({
+          title: 'Calm February Start',
+          mood: 4,
+          gratitude: ['Good morning coffee'],
+          reflection: 'Feeling clear and focused heading into February.',
         }),
       },
       ctx.env,
@@ -185,15 +258,48 @@ describe('Calendar Events, Holidays & Dashboard API', () => {
     const { summary } = (await dashRes.json()) as {
       summary: {
         date: string;
-        tasks: { topPriorities: unknown[]; todayTotal: number };
+        weekDates: string[];
+        tasks: {
+          topPriorities: unknown[];
+          todayTotal: number;
+          yesterdayCarryoverCount: number;
+          yesterdayIncompleteCount: number;
+        };
+        timeBlocks: Array<{ title: string }>;
+        habits: {
+          totalActive: number;
+          completedToday: number;
+          items: Array<{ name: string; stats: { currentStreak: number } }>;
+          weekLogs: Array<{ habitId: string; date: string }>;
+        };
+        reflection: {
+          exists: boolean;
+          title: string;
+          mood: number | null;
+          gratitude: string[];
+          snippet: string;
+        };
         calendar: { upcomingEvents: unknown[]; upcomingHolidays: Array<{ name: string }> };
         finance: { incomeSen: number; expenseSen: number; netSavingsSen: number };
       };
     };
 
     expect(summary.date).toBe('2027-02-01');
+    expect(summary.weekDates).toHaveLength(7);
+    expect(summary.weekDates[0]).toBe('2027-02-01'); // Mon
     expect(summary.tasks.todayTotal).toBe(1);
     expect(summary.tasks.topPriorities).toHaveLength(1);
+    expect(summary.tasks.yesterdayCarryoverCount).toBe(1);
+    expect(summary.tasks.yesterdayIncompleteCount).toBe(1);
+    expect(summary.timeBlocks).toHaveLength(1);
+    expect(summary.timeBlocks[0]?.title).toBe('Deep Focus: Q1 Plan');
+    expect(summary.habits.totalActive).toBe(1);
+    expect(summary.habits.completedToday).toBe(1);
+    expect(summary.habits.items[0]?.stats.currentStreak).toBe(1);
+    expect(summary.habits.weekLogs).toHaveLength(1);
+    expect(summary.reflection.exists).toBe(true);
+    expect(summary.reflection.mood).toBe(4);
+    expect(summary.reflection.snippet).toContain('Feeling clear and focused');
     expect(summary.calendar.upcomingEvents).toHaveLength(1);
     expect(summary.calendar.upcomingHolidays.some((h) => h.name === 'Federal Territory Day')).toBe(
       true,

@@ -5,6 +5,7 @@ import {
   DEFAULT_TIMEZONE,
   dashboardWidgetConfigSchema,
   holidayRegionPrefSchema,
+  normalizeDashboardLayout,
   nowUTCISO,
   themePreferenceSchema,
   type UpdateSettingsInput,
@@ -22,13 +23,13 @@ function parseDashboardLayout(raw: string) {
         .filter((r) => r.success)
         .map((r) => r.data);
       if (validated.length > 0) {
-        return validated.sort((a, b) => a.order - b.order);
+        return normalizeDashboardLayout(validated);
       }
     }
   } catch {
     // Fall back to default layout
   }
-  return [...DEFAULT_DASHBOARD_LAYOUT];
+  return normalizeDashboardLayout(null);
 }
 
 export async function getUserSettings(db: AppDb, userId: string): Promise<UserSettings | null> {
@@ -114,7 +115,9 @@ export async function updateUserSettings(
     settingsPatch.customAffirmation = input.customAffirmation || null;
   }
   if (input.dashboardLayout !== undefined) {
-    settingsPatch.dashboardLayoutJson = JSON.stringify(input.dashboardLayout);
+    settingsPatch.dashboardLayoutJson = JSON.stringify(
+      normalizeDashboardLayout(input.dashboardLayout),
+    );
   }
 
   await db.update(settings).set(settingsPatch).where(eq(settings.userId, userId));

@@ -176,13 +176,13 @@ function regionLabel(region: HolidayRegion): string {
             class="rounded-xl border border-border bg-muted/40 p-4 space-y-3"
             @submit.prevent="handleSave"
           >
-            <p class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <p class="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               {{ editingId ? 'Edit Holiday' : 'Add Custom Holiday' }}
             </p>
             <div class="grid grid-cols-2 gap-2.5">
               <div class="space-y-1">
                 <Label for="hol-date">Date</Label>
-                <Input id="hol-date" v-model="form.date" type="date" class="font-mono text-xs" required />
+                <Input id="hol-date" v-model="form.date" type="date" class="text-xs tabular-nums" required />
               </div>
               <div class="space-y-1">
                 <Label for="hol-region">Region</Label>
@@ -230,7 +230,7 @@ function regionLabel(region: HolidayRegion): string {
             >
               <div class="min-w-0 space-y-1">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-mono text-xs font-medium text-warm">{{ holiday.date }}</span>
+                  <span class="text-xs font-medium text-warm tabular-nums">{{ holiday.date }}</span>
                   <Badge variant="outline" class="text-[10px] py-0 px-1.5">
                     {{ regionLabel(holiday.region) }}
                   </Badge>

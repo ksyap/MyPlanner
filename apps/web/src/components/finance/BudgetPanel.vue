@@ -89,13 +89,13 @@ async function saveBudget(categoryId: string) {
               class="flex items-center gap-1.5"
               @submit.prevent="saveBudget(row.categoryId)"
             >
-              <span class="font-mono text-xs text-muted-foreground">RM</span>
+              <span class="text-xs font-medium text-muted-foreground">RM</span>
               <Input
                 v-model="budgetInput"
                 type="text"
                 inputmode="decimal"
                 placeholder="500.00"
-                class="h-7 w-24 font-mono text-xs"
+                class="h-7 w-24 tabular-nums text-xs"
               />
               <Button
                 type="submit"
@@ -109,7 +109,7 @@ async function saveBudget(categoryId: string) {
             </form>
 
             <template v-else>
-              <span class="font-mono text-xs tabular-nums">
+              <span class="text-xs tabular-nums">
                 <span class="font-medium text-foreground">{{ formatMYR(row.spentSen) }}</span>
                 <span class="text-muted-foreground">
                   / {{ row.budgetLimitSen > 0 ? formatMYR(row.budgetLimitSen) : 'No cap' }}
@@ -145,9 +145,9 @@ async function saveBudget(categoryId: string) {
               :style="{ width: `${Math.min(100, row.utilizationPercent)}%` }"
             />
           </div>
-          <div class="flex justify-between text-[11px] font-mono text-muted-foreground">
-            <span>{{ row.utilizationPercent }}% used</span>
-            <span>
+          <div class="flex justify-between text-[11px] text-muted-foreground">
+            <span class="tabular-nums">{{ row.utilizationPercent }}% used</span>
+            <span class="tabular-nums">
               {{
                 row.budgetLimitSen >= row.spentSen
                   ? `${formatMYR(row.budgetLimitSen - row.spentSen)} remaining`

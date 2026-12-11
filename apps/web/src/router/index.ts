@@ -17,7 +17,7 @@ export const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'dashboard',
     component: DashboardView,
-    meta: { title: 'Dashboard', moduleId: 'dashboard' },
+    meta: { title: 'Today', moduleId: 'dashboard' },
   },
   {
     path: '/today',

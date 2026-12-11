@@ -77,6 +77,7 @@ describe('UI shell, theme & login views', () => {
     });
 
     expect(wrapper.text()).toContain('Life Planner');
+    expect(wrapper.text()).toContain('Today');
     expect(wrapper.text()).toContain('Daily Planner');
     expect(wrapper.text()).toContain('Finance (MYR)');
     expect(wrapper.text()).toContain('Asia/Kuala_Lumpur');

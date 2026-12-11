@@ -174,7 +174,7 @@ async function confirmDelete() {
           </CardTitle>
           <CardDescription>Capture actions, set priority, and check them off calmly.</CardDescription>
         </div>
-        <Badge variant="outline" class="font-mono text-[11px] tabular-nums">
+        <Badge variant="outline" class="text-[11px] tabular-nums">
           {{ store.regularTasks.filter((t) => t.status === 'done').length }} /
           {{ store.regularTasks.length }}
         </Badge>
@@ -306,7 +306,7 @@ async function confirmDelete() {
             </div>
             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-muted-foreground">
               <span>{{ task.category }}</span>
-              <span v-if="task.dueDate" class="font-mono text-[11px]">Due {{ task.dueDate }}</span>
+              <span v-if="task.dueDate" class="text-[11px] tabular-nums">Due {{ task.dueDate }}</span>
               <span v-if="task.notes" class="truncate max-w-md">{{ task.notes }}</span>
             </div>
           </div>
@@ -436,7 +436,7 @@ async function confirmDelete() {
                   id="edit-task-scheduled"
                   v-model="editForm.scheduledDate"
                   type="date"
-                  class="font-mono text-xs"
+                  class="text-xs tabular-nums"
                 />
               </div>
               <div class="space-y-1.5">
@@ -445,7 +445,7 @@ async function confirmDelete() {
                   id="edit-task-due"
                   v-model="editForm.dueDate"
                   type="date"
-                  class="font-mono text-xs"
+                  class="text-xs tabular-nums"
                 />
               </div>
             </div>

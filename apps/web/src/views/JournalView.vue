@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import {
   BookOpen,
   Calendar,
@@ -29,10 +30,16 @@ import ConfirmDialog from '@/components/shared/ConfirmDialog.vue';
 import EmptyState from '@/components/shared/EmptyState.vue';
 import { cn } from '@/lib/utils';
 
+const route = useRoute();
 const store = useJournalStore();
 const toast = useToast();
 
-const selectedDate = ref<string>(todayMYT());
+const initialQueryDate =
+  typeof route.query.date === 'string' && isValidISODate(route.query.date)
+    ? route.query.date
+    : todayMYT();
+
+const selectedDate = ref<string>(initialQueryDate);
 const confirmDeleteOpen = ref(false);
 const newGratitude = ref('');
 const tagsInput = ref('');
@@ -160,6 +167,15 @@ function moodMeta(mood: number | null) {
   return MOOD_LEVELS.find((m) => m.value === mood) ?? null;
 }
 
+watch(
+  () => (typeof route.query.date === 'string' ? route.query.date : ''),
+  (queryDate) => {
+    if (queryDate && isValidISODate(queryDate) && queryDate !== selectedDate.value) {
+      void selectDate(queryDate);
+    }
+  },
+);
+
 onMounted(async () => {
   await Promise.all([
     store.fetchEntries().catch(() => {}),
@@ -188,7 +204,7 @@ onMounted(async () => {
             type="date"
             aria-label="Select journal date"
             :value="selectedDate"
-            class="h-9 rounded-lg border border-border bg-card pl-8 pr-2.5 font-mono text-xs"
+            class="h-9 rounded-lg border border-border bg-card pl-8 pr-2.5 text-xs tabular-nums"
             @change="selectDate(($event.target as HTMLInputElement).value)"
           />
         </label>
@@ -249,8 +265,8 @@ onMounted(async () => {
               </div>
 
               <div class="grid grid-cols-2 gap-2">
-                <Input v-model="filters.from" type="date" aria-label="From date" class="h-8 font-mono text-[11px]" />
-                <Input v-model="filters.to" type="date" aria-label="To date" class="h-8 font-mono text-[11px]" />
+                <Input v-model="filters.from" type="date" aria-label="From date" class="h-8 text-[11px] tabular-nums" />
+                <Input v-model="filters.to" type="date" aria-label="To date" class="h-8 text-[11px] tabular-nums" />
               </div>
             </form>
 
@@ -270,7 +286,7 @@ onMounted(async () => {
                 @click="selectDate(entry.date)"
               >
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-medium text-foreground">{{ entry.date }}</span>
+                  <span class="text-xs font-medium text-foreground tabular-nums">{{ entry.date }}</span>
                   <Badge
                     v-if="moodMeta(entry.mood)"
                     variant="outline"
@@ -307,7 +323,7 @@ onMounted(async () => {
           <CardHeader class="pb-4 border-b border-border/70">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="space-y-0.5">
-                <p class="font-mono text-xs text-primary">{{ selectedDate }}</p>
+                <p class="text-xs font-medium text-primary tabular-nums">{{ selectedDate }}</p>
                 <CardTitle class="font-editorial text-2xl font-medium">
                   {{ displaySelectedDate }}
                 </CardTitle>
@@ -349,7 +365,7 @@ onMounted(async () => {
                     :title="`${m.value} - ${m.label}`"
                     :class="
                       cn(
-                        'flex-1 h-9 rounded-lg border font-mono text-xs font-medium transition-colors cursor-pointer',
+                        'flex-1 h-9 rounded-lg border text-xs font-medium tabular-nums transition-colors cursor-pointer',
                         form.mood === m.value
                           ? 'border-primary bg-primary text-primary-foreground'
                           : 'border-input bg-background text-muted-foreground hover:text-foreground',

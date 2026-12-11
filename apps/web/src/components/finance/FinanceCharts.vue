@@ -136,7 +136,7 @@ const trendOptions = computed<ChartOptions<'bar'>>(() => {
     <Card class="lg:col-span-5">
       <CardHeader class="pb-2">
         <CardTitle class="text-base">Spending by Category</CardTitle>
-        <CardDescription class="font-mono text-xs">{{ props.month }} · MYR</CardDescription>
+        <CardDescription class="text-xs tabular-nums">{{ props.month }} · MYR</CardDescription>
       </CardHeader>
       <CardContent>
         <div v-if="spendingCategories.length > 0" class="h-64">
@@ -155,7 +155,7 @@ const trendOptions = computed<ChartOptions<'bar'>>(() => {
     <Card class="lg:col-span-7">
       <CardHeader class="pb-2">
         <CardTitle class="text-base">Monthly Income vs. Expenses</CardTitle>
-        <CardDescription class="font-mono text-xs">
+        <CardDescription class="text-xs tabular-nums">
           {{ props.month.slice(0, 4) }} Full-Year Trend · MYR
         </CardDescription>
       </CardHeader>

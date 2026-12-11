@@ -120,7 +120,7 @@ onMounted(async () => {
         @click="selectMonth(m.key)"
       >
         <span class="text-xs font-medium">{{ m.short }}</span>
-        <span class="font-mono text-[10px] opacity-80">
+        <span class="text-[10px] opacity-80 tabular-nums">
           {{
             reviewStatusMap.has(m.key)
               ? reviewStatusMap.get(m.key) !== null
@@ -141,7 +141,7 @@ onMounted(async () => {
       <Card>
         <CardContent class="p-4">
           <p class="text-xs text-muted-foreground">Tasks Completed</p>
-          <p class="font-mono text-xl font-medium tabular-nums mt-0.5">
+          <p class="text-xl font-medium tabular-nums mt-0.5">
             {{ store.activeSnapshot.tasksCompleted }} / {{ store.activeSnapshot.tasksTotal }}
           </p>
         </CardContent>
@@ -149,7 +149,7 @@ onMounted(async () => {
       <Card>
         <CardContent class="p-4">
           <p class="text-xs text-muted-foreground">Habit Check-ins</p>
-          <p class="font-mono text-xl font-medium tabular-nums mt-0.5 text-primary">
+          <p class="text-xl font-medium tabular-nums mt-0.5 text-primary">
             {{ store.activeSnapshot.habitCheckIns }}
           </p>
         </CardContent>
@@ -157,7 +157,7 @@ onMounted(async () => {
       <Card>
         <CardContent class="p-4">
           <p class="text-xs text-muted-foreground">Journal &amp; Avg Mood</p>
-          <p class="font-mono text-xl font-medium tabular-nums mt-0.5">
+          <p class="text-xl font-medium tabular-nums mt-0.5">
             {{ store.activeSnapshot.journalEntriesCount }}
             <span class="text-xs text-muted-foreground">
               ({{ store.activeSnapshot.averageMood ? `${store.activeSnapshot.averageMood}/5` : '—' }})
@@ -168,7 +168,7 @@ onMounted(async () => {
       <Card>
         <CardContent class="p-4">
           <p class="text-xs text-muted-foreground">Net Savings (MYR)</p>
-          <p class="font-mono text-xl font-medium tabular-nums mt-0.5">
+          <p class="text-xl font-medium tabular-nums mt-0.5">
             {{ formatMYR(store.activeSnapshot.netSavingsSen) }}
           </p>
         </CardContent>
@@ -180,7 +180,7 @@ onMounted(async () => {
       <CardHeader class="border-b border-border/70 pb-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <Badge variant="outline" class="font-mono text-[11px] mb-1">{{ selectedMonth }}</Badge>
+            <Badge variant="outline" class="text-[11px] tabular-nums mb-1">{{ selectedMonth }}</Badge>
             <CardTitle class="font-editorial text-2xl font-medium">
               {{ selectedMonthLabel }} Review
             </CardTitle>
@@ -206,7 +206,7 @@ onMounted(async () => {
               type="button"
               :class="
                 cn(
-                  'h-9 rounded-lg border font-mono text-xs font-medium transition-colors cursor-pointer',
+                  'h-9 rounded-lg border text-xs font-medium tabular-nums transition-colors cursor-pointer',
                   form.rating === score
                     ? 'border-primary bg-primary text-primary-foreground'
                     : 'border-input bg-background text-muted-foreground hover:text-foreground',

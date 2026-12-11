@@ -212,7 +212,7 @@ onMounted(async () => {
     <header class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
       <div class="space-y-1">
         <div class="flex items-center gap-2">
-          <Badge variant="outline" class="font-mono text-[11px]">Currency: MYR (RM)</Badge>
+          <Badge variant="outline" class="text-[11px]">Currency: MYR (RM)</Badge>
         </div>
         <h2 class="font-editorial text-3xl sm:text-4xl font-medium tracking-tight">
           Personal Finance
@@ -238,7 +238,7 @@ onMounted(async () => {
             type="month"
             aria-label="Select month"
             :value="store.activeMonth"
-            class="h-8 bg-transparent px-2 font-mono text-xs text-foreground focus:outline-none"
+            class="h-8 bg-transparent px-2 text-xs tabular-nums text-foreground focus:outline-none"
             @change="loadMonth(($event.target as HTMLInputElement).value)"
           />
           <Button
@@ -283,7 +283,7 @@ onMounted(async () => {
               <ArrowDownLeft class="size-3.5 text-primary" />
               <span>Monthly Income</span>
             </p>
-            <p class="font-mono text-2xl font-medium tabular-nums text-primary">
+            <p class="text-2xl font-semibold tabular-nums text-primary">
               {{ formatMYR(store.overview.totalIncomeSen) }}
             </p>
             <p class="text-[11px] text-muted-foreground">
@@ -298,7 +298,7 @@ onMounted(async () => {
               <ArrowUpRight class="size-3.5 text-warm" />
               <span>Monthly Expenses</span>
             </p>
-            <p class="font-mono text-2xl font-medium tabular-nums text-foreground">
+            <p class="text-2xl font-semibold tabular-nums text-foreground">
               {{ formatMYR(store.overview.totalExpenseSen) }}
             </p>
             <p class="text-[11px] text-muted-foreground">
@@ -313,14 +313,14 @@ onMounted(async () => {
             <p
               :class="
                 cn(
-                  'font-mono text-2xl font-medium tabular-nums',
+                  'text-2xl font-semibold tabular-nums',
                   store.overview.netSavingsSen < 0 ? 'text-destructive' : 'text-foreground',
                 )
               "
             >
               {{ formatMYR(store.overview.netSavingsSen) }}
             </p>
-            <p class="text-[11px] text-muted-foreground font-mono">
+            <p class="text-[11px] text-muted-foreground tabular-nums">
               Savings rate: {{ store.overview.savingsRatePercent }}%
             </p>
           </CardContent>
@@ -329,16 +329,18 @@ onMounted(async () => {
         <Card>
           <CardContent class="p-4 space-y-1">
             <p class="text-xs text-muted-foreground">Budget Utilized</p>
-            <p class="font-mono text-2xl font-medium tabular-nums">
+            <p class="text-2xl font-medium tabular-nums">
               {{ store.overview.totalBudgetLimitSen > 0 ? `${budgetPercent}%` : '—' }}
             </p>
-            <p class="text-[11px] text-muted-foreground font-mono">
+            <p class="text-[11px] text-muted-foreground">
               Cap:
-              {{
-                store.overview.totalBudgetLimitSen > 0
-                  ? formatMYR(store.overview.totalBudgetLimitSen)
-                  : 'Not set'
-              }}
+              <span class="tabular-nums">
+                {{
+                  store.overview.totalBudgetLimitSen > 0
+                    ? formatMYR(store.overview.totalBudgetLimitSen)
+                    : 'Not set'
+                }}
+              </span>
             </p>
           </CardContent>
         </Card>
@@ -440,13 +442,13 @@ onMounted(async () => {
                     <p class="text-sm font-medium truncate">{{ exp.description }}</p>
                   </div>
                   <p class="text-xs text-muted-foreground">
-                    <span class="font-mono">{{ exp.date }}</span> · {{ exp.categoryName }} ·
+                    <span class="tabular-nums">{{ exp.date }}</span> · {{ exp.categoryName }} ·
                     {{ exp.paymentMethod }}
                   </p>
                 </div>
 
                 <div class="flex items-center gap-2 shrink-0">
-                  <span class="font-mono text-sm font-medium tabular-nums">
+                  <span class="text-sm font-medium tabular-nums">
                     {{ formatMYR(exp.amountSen) }}
                   </span>
                   <Button
@@ -502,11 +504,11 @@ onMounted(async () => {
                 <div class="min-w-0">
                   <p class="text-sm font-medium truncate">{{ inc.source }}</p>
                   <p class="text-[11px] text-muted-foreground">
-                    <span class="font-mono">{{ inc.date }}</span> · {{ inc.category }}
+                    <span class="tabular-nums">{{ inc.date }}</span> · {{ inc.category }}
                   </p>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
-                  <span class="font-mono text-xs font-medium text-primary tabular-nums">
+                  <span class="text-xs font-medium text-primary tabular-nums">
                     {{ formatMYR(inc.amountSen, { showSign: true }) }}
                   </span>
                   <Button

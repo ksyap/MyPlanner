@@ -70,10 +70,10 @@ function printPage() {
     >
       <div class="space-y-1.5">
         <div class="flex items-center gap-2 flex-wrap">
-          <Badge :variant="isToday ? 'default' : 'outline'" class="font-mono text-[11px]">
+          <Badge :variant="isToday ? 'default' : 'outline'" class="text-[11px] tabular-nums">
             {{ isToday ? 'Today · MYT' : resolvedDate }}
           </Badge>
-          <Badge variant="secondary" class="font-mono text-[11px] tabular-nums">
+          <Badge variant="secondary" class="text-[11px] tabular-nums">
             {{ store.completionStats.completed }} / {{ store.completionStats.total }} tasks done
             ({{ store.completionStats.percent }}%)
           </Badge>
@@ -121,7 +121,7 @@ function printPage() {
             type="date"
             aria-label="Jump to date"
             :value="resolvedDate"
-            class="h-9 rounded-lg border border-border bg-card pl-8 pr-2.5 font-mono text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+            class="h-9 rounded-lg border border-border bg-card pl-8 pr-2.5 text-xs tabular-nums text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
             @change="handleDateInput"
           />
         </label>
